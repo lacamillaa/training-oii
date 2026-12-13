@@ -1,21 +1,20 @@
 #include <iostream>
-#include <numeric>
-
-#include "trie.cpp"
+#include <vector>
 
 using namespace std;
 
+#include "accumulated_count.h"
+
 int main() {
-    Trie<int> trie;
-    trie.set("ciao", 5);
-    cout << trie.has_prefix("ci") << endl; // 1 (true)
-    cout << trie.contains("casa") << endl; // 0 (false)
-    auto ptr = trie.find("monte");
-    if (ptr) cout << *ptr << endl;
-    else cout << "valore non salvato" << endl; // <=
-    trie.set("monte", 7);
-    cout << *trie.find("monte") << endl; // 7
-    trie.set("monte", 19);
-    cout << *trie.find("monte") << endl; // 19
+    vector<vector<unsigned long long>> count = {
+        {0, 1, 0, 0, 5, 1, 3},
+        {0, 1, 2, 0, 4, 2, 9},
+        {0, 0, 0, 0, 7, 1, 0},
+        {1, 2, 6, 3, 2, 0, 1}
+    };
+    auto acc = accumulate(count, 4, 7);
+    cout << acc[3][6] << endl;
+    auto res = answer_query(acc, 0, 3, 0, 2);
+    cout << res << endl;
     return 0;
 }

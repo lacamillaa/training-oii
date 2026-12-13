@@ -8,4 +8,6 @@ add_executable(templates main.cpp
         topological_sort.cpp
         segment_tree.cpp
         trie.cpp
+        accumulated_count.cpp
+        accumulated_count.h
 )

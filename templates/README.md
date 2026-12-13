@@ -65,3 +65,26 @@ ___________
     // il valore originale viene sovrascritto
     trie.set("monte", 19);
     cout << *trie.find("monte") << endl; // 19
+___________
+## Accumulazione su vettore (`accumulated_count.cpp`)
+    #define ULLONG unsigned long long 
+### Metodi:
+* **`std::vector<std::vector<ULLONG>> accumulate(std::vector<std::vector<ULLONG>>& count_matrix, ULLONG n_rows, ULLONG n_cols)`**: costruisce una matrice `result` di `n_rows` righe e `n_cols` colonne, dove `result[r][c]` indica il conteggio accumulato nel rettangolo compreso tra `(0,0)` e `(r,c)` (inclusivo).
+* **`ULLONG answer_query(std::vector<std::vector<ULLONG>>& accumulated_vec, ULLONG start_row, ULLONG n_rows, ULLONG start_col, ULLONG n_cols)`**: usa la matrice `accumulated_vec` per calcolare il conteggio accumulato nel rettangolo con vertice in alto a sinistra il riquadro di coordinate `(start_row, start_col)` formato da `n_rows` righe e `n_cols` colonne.
+### Utilizzo:
+#### Costruzione di vettori
+    vector<vector<unsigned long long>> count = {
+        {0, 1, 0, 0, 5, 1, 3},
+        {0, 1, 2, 0, 4, 2, 9},
+        {0, 0, 0, 0, 7, 1, 0},
+        {1, 2, 6, 3, 2, 0, 1}
+    };
+    auto acc = accumulate(count, 4, 7);
+    cout << acc[3][6] << endl; // totale del conteggio: 51
+#### Query su rettangoli
+Qua vogliamo fare una query sul rettangolo compreso tra `(2,1)` e `(end_row,end_col)` (inclusivo). I valori di `end_row` ed `end_col` si calcolano con la formula `end = start + n - 1`.
+
+    // end_row = start_row + n_rows - 1 = 2 + 2 - 1 = 3;
+    // end_col = start_col + n_cols - 1 = 1 + 4 - 1 = 4;
+    auto res = answer_query(acc, 2, 2, 1, 4);
+    cout << res << endl; // 
