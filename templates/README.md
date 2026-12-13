@@ -12,7 +12,36 @@ ___________
 ## Topological sort (`topological_sort.cpp`)
 ### Parametri richiesti:
 * **N** (`int`): il numero di nodi presenti nel grafo
-* **E** (`std::vector<std::pair<int, int>>`): la lista degli archi, dove `E[i]` rappresenta un arco monodirezionale `(x,y)` (da x si può raggiungere y, ma non viceversa)
+* **E** (`std::vector<std::pair<int, int>>`): la lista degli archi, dove `E[i]` rappresenta un arco monodirezionale `(x,y)` (da `x` si può raggiungere `y`, ma non viceversa)
 ### Output:
 * **result** (`std::vector<int>`): l'ordine in cui è possibile esplorare i nodi, dove `result[i] (0 ≤ i < N)` indica il nodo `n (0 ≤ n < N)` da visitare nel momento `i`
 ___________
+## Segment tree (`segment_tree.cpp`)
+### Utilizzo:
+    vector a = {5, 2, 8, 1, 9, 3};
+#### Somma
+    SegmentTree<int> somma(a);
+    cout << somma.query(1, 4) << endl; // 20
+    somma.update(2, 3);
+    cout << somma.query(1, 4) << endl; // 15
+#### Minimo
+**!!** Ricordare che `SegmentTree.update(pos, val)` non aggiorna i valori presenti in `a`.
+
+    SegmentTree<int, MinOp<int>> min(a);
+    cout << min.query(1, 4) << endl; // 1
+    min.update(3, 7);
+    cout << min.query(1, 4) << endl; // 2
+#### Massimo
+    vector<string> animali = {
+        "cane", "gatto", "serpente", 
+        "delfino", "lucertola"
+    };
+    SegmentTree<string, MaxOp<string>> maxStr(animali);
+    cout << maxStr.query(2, 4) << endl; // serpente
+    maxStr.update(2, "elefante");
+    cout << maxStr.query(2, 4) << endl; // lucertola
+#### Operazione personalizzata
+    auto mcd = [](int x, int y) { return gcd(x, y); };
+    SegmentTree<int, decltype(mcd)> g({45, 10, 90, 2}, mcd);
+    cout << g.query(0, 2) << endl; // 5
+    cout << g.query(0, 3) << endl; // 1
