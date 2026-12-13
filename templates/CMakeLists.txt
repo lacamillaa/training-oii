@@ -7,4 +7,5 @@ add_executable(templates main.cpp
         dijkstra.cpp
         topological_sort.cpp
         segment_tree.cpp
+        trie.cpp
 )

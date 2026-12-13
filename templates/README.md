@@ -45,3 +45,23 @@ ___________
     SegmentTree<int, decltype(mcd)> g({45, 10, 90, 2}, mcd);
     cout << g.query(0, 2) << endl; // 5
     cout << g.query(0, 3) << endl; // 1
+___________
+## Trie (`trie.cpp`)
+### Metodi della classe `Trie`:
+* **`void set(const std::string& key, T value)`**: associa la chiave `key` al valore `value`, sovrascrivendo se la chiave è già esistente.
+* **`const T* find(const std::string& key)`**: restituisce un puntatore al valore associato alla chiave `key`. Se la chiave non è salvata restituisce `nullptr`.
+* **`bool contains(const std::string& key)`**: restituisce `true` se `key` è stata salvata, `false` altrimenti.
+* **`bool has_prefix(const std::string& prefix)`**: restituisce `true` se esiste almeno una chiave che inizia con `prefix`, `false` altrimenti.
+### Utilizzo:
+    Trie<int> trie;
+    trie.set("ciao", 5);
+    cout << trie.has_prefix("ci") << endl; // 1 (true)
+    cout << trie.contains("casa") << endl; // 0 (false)
+    auto ptr = trie.find("monte");
+    if (ptr) cout << *ptr << endl;
+    else cout << "valore non salvato" << endl; // <=
+    trie.set("monte", 7);
+    cout << *trie.find("monte") << endl; // 7
+    // il valore originale viene sovrascritto
+    trie.set("monte", 19);
+    cout << *trie.find("monte") << endl; // 19
