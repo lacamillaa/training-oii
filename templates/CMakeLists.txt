@@ -3,4 +3,6 @@ project(templates)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(templates main.cpp dijkstra.cpp)
+add_executable(templates main.cpp
+        dijkstra.cpp
+        topological_sort.cpp)
