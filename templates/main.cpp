@@ -2,12 +2,17 @@
 
 using namespace std;
 
-#include "dsu.cpp"
+#include "movement.h"
 
 int main() {
-    DSU dsu = DSU(6);
-    dsu.union_set(3, 4);
-    cout << (dsu.find_set(3) == dsu.find_set(4)) << endl; // 1 (true)
-    cout << (dsu.find_set(1) == dsu.find_set(4)) << endl; // 0 (false)
+    int X = 3;
+    int Y = 4;
+    // generazione di un nuovo paio di coordinate
+    auto [X1, Y1] = move_coords(X, Y, 2, 1);
+    cout << X << " " << Y << endl;      // 3 4
+    cout << X1 << " " << Y1 << endl;    // 2 4
+    // spostamento definitivo
+    move_def(&X, &Y, 2, 2);
+    cout << X << " " << Y << endl;      // 1 4
     return 0;
 }

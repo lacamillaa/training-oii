@@ -99,3 +99,26 @@ Qua vogliamo fare una query sul rettangolo compreso tra `(2,1)` e `(end_row,end_
     dsu.union_set(3, 4); // collega i set 3 e 4
     cout << (dsu.find_set(3) == dsu.find_set(4)) << endl; // 1 (true)
     cout << (dsu.find_set(1) == dsu.find_set(4)) << endl; // 0 (false)
+___________
+## Movimento (`movement.cpp`)
+### Metodi:
+  * **`std::pair<int, int> move_coords(int X, int Y, short dir, int qt)`**: genera una nuova `pair` di coordinate in base alla direzione fornita, con spostamento di `qt` unità ma senza modificare i valori di `X` e `Y`
+* **`void move_def(int* X, int* Y, short dir, int qt)`**: modifica i valori in `X` e `Y`, effettuando uno spostamento di `qt` unità in direzione `dir`
+#### Sistema di riferimento:
+in entrambi i metodi `dir` deve essere un numero intero compreso in `[0, 4)`, con gli spostamenti corrispondenti:
+* *`dir = 0`*: spostamento **positivo** su X
+* *`dir = 1`*: spostamento **positivo** su Y
+* *`dir = 2`*: spostamento **negativo** su X
+* *`dir = 3`*: spostamento **negativo** su Y
+
+**!!** adattare le direzioni al sistema di riferimento richiesto dal problema
+### Utilizzo:
+    int X = 3;
+    int Y = 4;
+#### Generazione di un nuovo paio di coordinate
+    auto [X1, Y1] = move_coords(X, Y, 2, 1);
+    cout << X << " " << Y << endl;      // 3 4
+    cout << X1 << " " << Y1 << endl;    // 2 4
+#### Spostamento definitivo
+    move_def(&X, &Y, 2, 2);
+    cout << X << " " << Y << endl;      // 1 4

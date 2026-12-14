@@ -10,4 +10,5 @@ add_executable(templates main.cpp
         trie.cpp
         accumulated_count.cpp
         dsu.cpp
+        movement.cpp
 )
