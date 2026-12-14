@@ -88,3 +88,14 @@ Qua vogliamo fare una query sul rettangolo compreso tra `(2,1)` e `(end_row,end_
     // end_col = start_col + n_cols - 1 = 1 + 4 - 1 = 4;
     auto res = answer_query(acc, 2, 2, 1, 4);
     cout << res << endl; // 
+-----------
+## Disjoint Set Union (`dsu.cpp`)
+### Metodi della classe:
+* **`DSU(int N)`**: costruttore, inizializza `N` set totali
+* **`int find_set(int n)`**: restituisce l'elemento rappresentante (o leader) del set a cui appartiene `N`
+* **`void union_set(int a, int b)`**: collega i nodi `a` e `b` e i set di cui fanno parte
+### Utilizzo:
+    DSU dsu = DSU(6); // inizializza 6 nodi
+    dsu.union_set(3, 4); // collega i set 3 e 4
+    cout << (dsu.find_set(3) == dsu.find_set(4)) << endl; // 1 (true)
+    cout << (dsu.find_set(1) == dsu.find_set(4)) << endl; // 0 (false)

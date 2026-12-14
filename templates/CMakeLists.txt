@@ -9,5 +9,5 @@ add_executable(templates main.cpp
         segment_tree.cpp
         trie.cpp
         accumulated_count.cpp
-        accumulated_count.h
+        dsu.cpp
 )

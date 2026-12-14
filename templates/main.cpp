@@ -1,20 +1,13 @@
 #include <iostream>
-#include <vector>
 
 using namespace std;
 
-#include "accumulated_count.h"
+#include "dsu.cpp"
 
 int main() {
-    vector<vector<unsigned long long>> count = {
-        {0, 1, 0, 0, 5, 1, 3},
-        {0, 1, 2, 0, 4, 2, 9},
-        {0, 0, 0, 0, 7, 1, 0},
-        {1, 2, 6, 3, 2, 0, 1}
-    };
-    auto acc = accumulate(count, 4, 7);
-    cout << acc[3][6] << endl;
-    auto res = answer_query(acc, 0, 3, 0, 2);
-    cout << res << endl;
+    DSU dsu = DSU(6);
+    dsu.union_set(3, 4);
+    cout << (dsu.find_set(3) == dsu.find_set(4)) << endl; // 1 (true)
+    cout << (dsu.find_set(1) == dsu.find_set(4)) << endl; // 0 (false)
     return 0;
 }
