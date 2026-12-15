@@ -34,16 +34,24 @@ class SegmentTree {
     void update(size_t node, size_t l, size_t r, size_t pos, const T& val) {
         if (l == r) { tree[node] = val; return; }
         size_t m = (l + r) / 2;
-        if (pos <= m) update(2 * node, l, m, pos, val);
-        else          update(2 * node + 1, m + 1, r, pos, val);
+        if (pos <= m) {
+            update(2 * node, l, m, pos, val);
+        }
+        else {
+            update(2 * node + 1, m + 1, r, pos, val);
+        }
         tree[node] = op(tree[2 * node], tree[2 * node + 1]);
     }
 
     T query(size_t node, size_t l, size_t r, size_t ql, size_t qr) const {
-        if (ql <= l && r <= qr) return tree[node];   // nodo interamente nel range
+        if (ql <= l && r <= qr) return tree[node];
         size_t m = (l + r) / 2;
-        if (qr <= m) return query(2 * node, l, m, ql, qr);
-        if (ql > m)  return query(2 * node + 1, m + 1, r, ql, qr);
+        if (qr <= m) {
+            return query(2 * node, l, m, ql, qr);
+        }
+        if (ql > m) {
+            return query(2 * node + 1, m + 1, r, ql, qr);
+        }
         return op(query(2 * node, l, m, ql, qr),
                   query(2 * node + 1, m + 1, r, ql, qr));
     }
@@ -55,13 +63,11 @@ public:
         build(1, 0, n - 1, a);
     }
 
-    // assegna a[pos] = val
     void update(size_t pos, const T& val) {
         if (pos >= n) throw std::out_of_range("pos");
         update(1, 0, n - 1, pos, val);
     }
 
-    // query sull'intervallo chiuso [l, r], 0-indexed
     T query(size_t l, size_t r) const {
         if (l > r || r >= n) throw std::out_of_range("intervallo non valido");
         return query(1, 0, n - 1, l, r);

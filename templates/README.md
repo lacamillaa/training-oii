@@ -122,3 +122,100 @@ in entrambi i metodi `dir` deve essere un numero intero compreso in `[0, 4)`, co
 #### Spostamento definitivo
     move_def(&X, &Y, 2, 2);
     cout << X << " " << Y << endl;      // 1 4
+___________
+## Algoritmo knapsack 0/1
+Vogliamo scegliere il valore `v` massimo per un insieme di costo massimo `c`, dovendo scegliere da un insieme di `n` elementi.
+
+    int n = 4;
+    int c = 10;
+    vector V = {4, 6, 8, 10}; // valori
+    vector C = {5, 7, 4, 8};  // costi
+### Versione base: matrice
+Inizializziamo una matrice `dp[n + 1][c + 1]`, dove `dp[i][j]` indica il valore massimo ottenibile per un insieme di costo totale `j` costruito considerando i primi `i` elementi
+
+    vector dp(n + 1, vector(c + 1, 0));
+Iteriamo su ogni elemento del set:
+
+    for (int i = 1; i <= n; i++) {
+        // valutazione con aggiunta dell'inserzione i
+        for (int j = 0; j <= c; j++) {
+            // verifichiamo che aggiungere l'oggetto rientri nel budget
+            auto t = j + C[i - 1];
+            dp[i][j] = max(dp[i - 1][j], dp[i][j]);
+            if (t <= c) {
+                // dp[i - 1][t]: non aggiungiamo
+                // dp[i - 1][j] + P[i]: aggiungiamo
+                dp[i][t] = max(dp[i - 1][t], dp[i - 1][j] + V[i - 1]);
+            }
+        }
+    }
+Il risultato finale sarà in `dp[n][c]`
+
+**Complessità**: spazio **=>** `O(n * c)` - tempo **=>** `O(n * c)`
+### Ottimizzazione 1: scambio di vettori
+Inizializziamo `last_dp`, corrispondente all'ultima riga calcolata, e `current_dp`, corrispondente alla riga che stiamo valutando.
+Sostituiamo quindi `dp[i - 1]` con `last_dp` e `dp[i]` con `current_dp`:
+
+    vector last_dp(c + 1, 0);
+    vector current_dp = vector(last_dp);
+    for (int i = 1; i <= n; i++) {
+        for (int j = 0; j <= c; j++) {
+            auto t = j + C[i - 1];
+            current_dp[j] = max(last_dp[j], current_dp[j]);
+            if (t <= c) {
+                current_dp[t] = max(last_dp[t], last_dp[j] + V[i - 1]);
+            }
+        }
+        // andiamo avanti di una riga
+        last_dp = current_dp;
+    }
+Il risultato finale sarà in `current_dp[c]`
+
+**Complessità**: spazio **=>** `O(2 * c)` - tempo **=>**`O(n * c)`
+### Ottimizzazione 2: 
+Creiamo una map `dp_map` dove `dp_map[C] = V` se il valore massimo ottenibile con un costo di almeno `C` è uguale a `V`.
+
+    map<int, int> dp_map;
+    dp_map[0] = 0;
+    queue<pair<int, int>> add;
+    for (int i = 0; i < n; i++) {
+        for (auto [cost, val] : dp_map) {
+            auto t = cost + C[i];
+            if (t <= c) {
+                // con la coda evitiamo che la mappa si riempia mentre la scorriamo
+                add.push(make_pair(t, val + V[i]));
+            }
+        }
+        while (!add.empty()) {
+            auto [cost, val] = add.front();
+            add.pop();
+            val = max(dp_map[cost], val);
+            dp_map[cost] = val;
+        }
+        // pruning: rimuove i valori decrescenti dalla mappa
+        int local_max = -1;
+        for (auto it = dp_map.begin(); it != dp_map.end(); ) {
+            auto [cost, val] = *it;
+            if (val <= local_max) {
+                it = dp_map.erase(it);
+            }
+            else {
+                local_max = val;
+                it++;
+            }
+        }
+    }
+Se il problema è un semplice knapsack **non 0/1**, rimuoviamo l'implementazione della coda `add`:
+
+    for (int i = 0; i < n; i++) {
+        for (auto [cost, val] : dp_map) {
+            auto t = cost + C[i];
+            if (t <= c) {
+                dp_map[t] = max(dp_map[t], val + V[i]);
+            }
+        }
+        ...
+    }
+Il risultato finale sarà in `dp_map.rbegin()->second`
+
+**Complessità**: spazio **=>** `O(b)` - tempo **=>** `O(n * log2(b))`
